@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Trust Bank | Secure Digital Banking</title>
+    <style>
+        /* Professional Banking Theme */
+        :root {
+            --primary: #003366;
+            --accent: #ffcc00;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background-color: var(--light-bg);
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary);
+            color: white;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-size: 24px; font-weight: bold; }
+        nav ul { list-style: none; display: flex; margin: 0; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { color: white; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        nav ul li a:hover { color: var(--accent); }
+
+        .login-btn {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 8px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #003366 0%, #00509e 100%);
+            color: white;
+            padding: 80px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hero-text h1 { font-size: 48px; margin-bottom: 10px; }
+        .hero-text p { font-size: 18px; margin-bottom: 30px; }
+
+        /* Sections General */
+        section { padding: 60px 8%; }
+        h2 { color: var(--primary); text-align: center; margin-bottom: 40px; font-size: 32px; }
+
+        /* Card Grid for Personal & Business */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+        .info-card h3 { color: var(--primary); margin-top: 0; }
+        .info-card ul { padding-left: 20px; color: #555; }
+        .info-card li { margin-bottom: 10px; }
+
+        /* Loans Section */
+        .loan-box {
+            background: var(--primary);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .loan-item { text-align: center; padding: 20px; }
+        .loan-item h4 { font-size: 24px; margin: 5px 0; color: var(--accent); }
+
+        /* Login Modal (Hidden by default) */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none; /* Change to flex for testing */
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            width: 350px;
+            text-align: center;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="login-box">
+            <h2 style="margin-top:0;">E-Banking Login</h2>
+            <input type="text" placeholder="Username / Account No">
+            <input type="password" placeholder="Password">
+            <button class="btn-submit">Login</button>
+            <p style="font-size: 12px; color: #666; margin-top: 15px; cursor: pointer;" onclick="closeLogin()">Close Window</p>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">APEX TRUST</div>
+        <ul>
+            <li><a href="#personal">Personal</a></li>
+            <li><a href="#business">Business</a></li>
+            <li><a href="#loans">Loans</a></li>
+            <li><a href="#security">Security</a></li>
+        </ul>
+        <button class="login-btn" onclick="openLogin()">E-Banking Login</button>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Your Future, <br>Our Priority.</h1>
+            <p>Pakistan's most secure digital banking platform.</p>
+            <button class="login-btn" style="padding:15px 30px;">Open Account Now</button>
+        </div>
+        <div style="font-size: 150px;">🏦</div>
+    </div>
+
+    <section id="personal">
+        <h2>Personal Banking</h2>
+        <div class="grid">
+            <div class="info-card">
+                <h3>Savings Account</h3>
+                <p>Profit up to 12% per annum with monthly payouts.</p>
+                <ul>
+                    <li>Zero initial deposit</li>
+                    <li>Free Debit Card</li>
+                    <li>Unlimited Transfers</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Digital Wallet</h3>
+                <p>Manage your daily expenses with our top-rated mobile app.</p>
+                <ul>
+                    <li>Instant Bill Payments</li>
+                    <li>QR Code Scanning</li>
+                    <li>Cashback Offers</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="business" style="background: #eef2f5;">
+        <h2>Business Solutions</h2>
+        <div class="grid">
+            <div class="info-card">
+                <h3>Corporate Accounts</h3>
+                <p>Customized banking for large enterprises and SMEs.</p>
+                <ul>
+                    <li>Bulk Payroll processing</li>
+                    <li>Dedicated Relationship Manager</li>
+                    <li>Multi-currency support</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Merchant Services</h3>
+                <p>Accept payments from customers anywhere in the world.</p>
+                <ul>
+                    <li>POS Terminals</li>
+                    <li>Ecommerce Gateway</li>
+                    <li>Low Transaction Fees</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="loans">
+        <h2>Loan Products</h2>
+        <div class="loan-box">
+            <div class="loan-item">
+                <p>Home Loan</p>
+                <h4>As low as 8%</h4>
+            </div>
+            <div class="loan-item">
+                <p>Car Finance</p>
+                <h4>Quick Approval</h4>
+            </div>
+            <div class="loan-item">
+                <p>Personal Loan</p>
+                <h4>Up to 2 Million</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer id="security">
+        <p>Apex Trust Bank is SBP Regulated. | Security Verified by Norton & McAfee</p>
+        <p>&copy; 2026 Apex Trust Bank. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function openLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        function closeLogin() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
